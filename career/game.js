@@ -477,7 +477,7 @@ function draw() {
 
   // Ambient dots
   const tNow = performance.now() / 1000;
-  ctx.fillStyle = "rgba(61,220,151,0.18)";
+  ctx.fillStyle = cssVar("--fx-dot") || "rgba(61,220,151,0.18)";
   for (const d of ambientDots) {
     d.y -= d.s;
     if (d.y < -4) { d.y = VH + 4; d.x = Math.random() * VW; }
@@ -488,11 +488,12 @@ function draw() {
   // Tiles
   const c0 = Math.max(0, Math.floor(camX / T));
   const c1 = Math.min(W - 1, Math.ceil((camX + VW) / T) + 1);
+  const tileCol = cssVar("--tile") || "#0d1319";
   for (let c = c0; c <= c1; c++) {
     for (let r = 0; r < H; r++) {
       if (!solid(c, r)) continue;
       const sx = Math.floor(c * T - camX), sy = r * T + CAMY;
-      ctx.fillStyle = "#0d1319";
+      ctx.fillStyle = tileCol;
       ctx.fillRect(sx, sy, T, T);
       if (!solid(c, r - 1)) {
         // neon top edge
