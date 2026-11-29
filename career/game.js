@@ -105,8 +105,11 @@ function buildLevel(d) {
   addRect(28, 8, 4, 1);
   addRect(33, 10, 4, 1);
 
-  // Experience pedestals (odd jobs raised)
-  JOB_SEGS.forEach(([a], i) => { if (i % 2 === 1) addRect(a + 2, 11, 4, 1); });
+  // Experience: every job gets a side platform to grab its XP chip from
+  JOB_SEGS.forEach(([a], i) => {
+    if (i % 2 === 1) addRect(a + 2, 11, 4, 1);
+    else addRect(a + 5, 11, 3, 1);
+  });
 
   // Projects platforms
   addRect(152, 11, 4, 1);
@@ -162,24 +165,41 @@ function buildLevel(d) {
     sign(col, row, "EDUCATION", `${e.period}`, `${e.degree}\n${e.school}`);
   });
 
-  // --- Skill chips (all skills from the data, in category order) ---
-  const chipSpots = [];
+  // --- Skill chips (green): all skills from the data, in category order ---
+  const skillSpots = [];
   // start area
-  chipSpots.push([5, 9], [8, 8], [12, 9]);
+  skillSpots.push([5, 9], [8, 8], [12, 9]);
   // competencies zone
-  chipSpots.push([24, 8], [30, 6], [35, 8], [21, 9], [27, 7], [32, 9]);
-  // skills field islands (ground row 12 + platform chips)
+  skillSpots.push([24, 8], [30, 6], [35, 8], [21, 9], [27, 7], [32, 9]);
+  // skills field islands (ground row 12 + platform chips + top reward)
   for (const base of [171, 187, 203]) {
-    for (const c of [base + 1, base + 3, base + 5, base + 7, base + 9, base + 11]) chipSpots.push([c, 12]);
-    chipSpots.push([base + 2, 8], [base + 7, 8], [base + 3, 5]);
+    for (const c of [base + 1, base + 3, base + 5, base + 9, base + 11]) skillSpots.push([c, 12]);
+    skillSpots.push([base + 2, 8], [base + 7, 8], [base + 3, 5]);
   }
-  // education staircase
-  chipSpots.push([223, 9], [228, 7], [233, 5]);
 
   const allSkills = Object.values(d.skills).flat();
-  chips = chipSpots.slice(0, allSkills.length).map(([c, r], i) => ({
-    x: (c + 0.5) * T, y: (r + 0.5) * T, label: allSkills[i], taken: false,
+  chips = skillSpots.slice(0, allSkills.length).map(([c, r], i) => ({
+    x: (c + 0.5) * T, y: (r + 0.5) * T, label: allSkills[i], taken: false, kind: "skill",
   }));
+
+  // --- XP chips (cyan): one per job, project, and education entry ---
+  const xpSpots = [];
+  JOB_SEGS.forEach(([a], i) => {
+    const j = d.experience[i];
+    if (!j) return;
+    xpSpots.push(i % 2 === 0 ? [a + 6, 9, j.company] : [a + 4, 9, j.company]);
+  });
+  const projectLabels = ["LangChain OSS", "NVidia Top 100", "Local AI Research", "AIMUG Co-host"];
+  [[147, 9], [154, 9], [160, 7], [166, 9]].forEach(([c, r], i) => {
+    if (d.projects[i]) xpSpots.push([c, r, projectLabels[i]]);
+  });
+  [[223, 9], [228, 7]].forEach(([c, r], i) => {
+    const e = d.education[i];
+    if (e) xpSpots.push([c, r, e.degree.split("—").pop().trim()]);
+  });
+  for (const [c, r, label] of xpSpots) {
+    chips.push({ x: (c + 0.5) * T, y: (r + 0.5) * T, label, taken: false, kind: "xp" });
+  }
 
   // --- Checkpoints ---
   checkpoints = [2, 39, 89, 146, 171, 216].map((c) => ({ x: (c + 0.5) * T, active: false }));
@@ -292,11 +312,10 @@ document.getElementById("panel-close").addEventListener("click", closePanel);
 function winGame() {
   state = "won";
   sfx.win();
-  const totalSkills = chips.length;
-  const gotSkills = chips.filter((c) => c.taken).length;
   const readSigns = signs.filter((s) => s.read).length;
   document.getElementById("win-time").textContent = fmtTime(playTime);
-  document.getElementById("win-skills").textContent = `${gotSkills}/${totalSkills}`;
+  document.getElementById("win-skills").textContent = `${countBy("skill", true)}/${countBy("skill")}`;
+  document.getElementById("win-xp").textContent = `${countBy("xp", true)}/${countBy("xp")}`;
   document.getElementById("win-signs").textContent = `${readSigns}/${signs.length}`;
   const c = data.contact;
   document.getElementById("c-email").href = "mailto:" + c.email;
@@ -316,6 +335,15 @@ function burst(x, y, color, n) {
 function fmtTime(s) {
   const m = Math.floor(s / 60), sec = Math.floor(s % 60);
   return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+}
+
+function countBy(kind, takenOnly) {
+  return chips.filter((c) => c.kind === kind && (!takenOnly || c.taken)).length;
+}
+
+function refreshHud() {
+  document.getElementById("hud-skills").textContent = `SKILLS ${countBy("skill", true)}/${countBy("skill")}`;
+  document.getElementById("hud-xp").textContent = `XP ${countBy("xp", true)}/${countBy("xp")}`;
 }
 
 // ---------- Physics ----------
@@ -399,8 +427,10 @@ function step() {
     if (Math.abs(dx) < 20 && Math.abs(dy) < 24) {
       chip.taken = true;
       sfx.collect();
-      burst(chip.x, chip.y, "#3ddc97", 10);
-      popups.push({ x: chip.x, y: chip.y - 8, text: chip.label, life: 60 });
+      const col = chip.kind === "xp" ? cssVar("--accent-2") : cssVar("--accent");
+      burst(chip.x, chip.y, col, 10);
+      popups.push({ x: chip.x, y: chip.y - 8, text: chip.label, life: 60, color: col });
+      refreshHud();
     }
   }
 
@@ -419,8 +449,6 @@ function step() {
   if (sec !== lastHudSecond) {
     lastHudSecond = sec;
     document.getElementById("hud-time").textContent = fmtTime(playTime);
-    document.getElementById("hud-skills").textContent =
-      `SKILLS ${chips.filter((c) => c.taken).length}/${chips.length}`;
   }
 
   // Hint bar
@@ -530,12 +558,13 @@ function draw() {
     if (chip.taken) continue;
     const sx = Math.floor(chip.x - camX), sy = chip.y + CAMY;
     if (sx < -20 || sx > VW + 20) continue;
+    const chipCol = chip.kind === "xp" ? accent2 : accent;
     const pulse = 4 + Math.sin(tNow * 4 + chip.x * 0.1) * 1.5;
     ctx.save();
     ctx.translate(sx, sy);
     ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = accent;
-    ctx.shadowColor = accent;
+    ctx.fillStyle = chipCol;
+    ctx.shadowColor = chipCol;
     ctx.shadowBlur = 10;
     ctx.fillRect(-pulse, -pulse, pulse * 2, pulse * 2);
     ctx.restore();
@@ -569,11 +598,11 @@ function draw() {
   ctx.globalAlpha = 1;
   particles = particles.filter((p) => p.life > 0);
 
-  // Popups (collected skill labels)
+  // Popups (collected item labels)
   for (const p of popups) {
     p.y -= 0.5; p.life--;
     ctx.globalAlpha = Math.max(0, p.life / 60);
-    ctx.fillStyle = accent;
+    ctx.fillStyle = p.color || accent;
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
     ctx.fillText(p.text, p.x - camX, p.y + CAMY);
@@ -646,7 +675,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   buildLevel(data);
-  document.getElementById("hud-skills").textContent = `SKILLS 0/${chips.length}`;
+  refreshHud();
+  document.getElementById("goal-line").textContent =
+    `Read ${signs.length} terminals · collect ${chips.length} chips · reach the EXIT portal`;
   document.fonts.ready.then(() => requestAnimationFrame(frame));
 
   // Debug/test hook (harmless in production)

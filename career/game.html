@@ -22,6 +22,8 @@
       <div class="hud-right">
         <span id="hud-skills">SKILLS 0/0</span>
         <span class="sep">·</span>
+        <span id="hud-xp">XP 0/0</span>
+        <span class="sep">·</span>
         <span id="hud-time">00:00</span>
         <button id="mute-btn" type="button">[M] SOUND ON</button>
       </div>
@@ -48,7 +50,7 @@
         <li><span>R</span> respawn at checkpoint</li>
         <li><span>M</span> sound on/off</li>
       </ul>
-      <p class="goal">Read every terminal · collect all 33 skill chips · reach the EXIT portal</p>
+      <p class="goal" id="goal-line">Read every terminal · collect every chip · reach the EXIT portal</p>
       <p class="press mono blink">PRESS ENTER TO START</p>
     </div>
 
@@ -58,6 +60,7 @@
       <div class="stats mono">
         <p>TIME <span id="win-time">00:00</span></p>
         <p>SKILLS <span id="win-skills">0/0</span></p>
+        <p>XP <span id="win-xp">0/0</span></p>
         <p>TERMINALS <span id="win-signs">0/0</span></p>
       </div>
       <div class="contact mono">
