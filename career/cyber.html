@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karim Lalani — AI Architect // neon</title>
+  <meta name="description" content="Dynamic resume of Karim Lalani — AI Architect specializing in agentic systems and generative AI platforms.">
+  <script>
+    // Set theme before first paint to avoid a flash; dark is the default mood here.
+    document.documentElement.dataset.theme =
+      localStorage.getItem("career-theme") || "dark";
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cyber.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="identity">
+        <h1 id="name"><span id="typed" aria-label=""></span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="title" id="headline" data-field="title"></p>
+        <p class="meta mono">
+          <span id="location" data-field="location"></span>
+          <span class="dot">·</span>
+          <span id="updated" title="Last updated"></span>
+        </p>
+      </div>
+      <div class="actions">
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">[ ☀ ]</button>
+        <button id="print-btn" type="button">[ PRINT / PDF ]</button>
+      </div>
+    </div>
+    <nav class="contact-bar mono" id="contact-bar" aria-label="Contact links"></nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Sections">
+      <div class="search">
+        <input id="search" type="search" placeholder="&gt; filter…" autocomplete="off" aria-label="Filter resume content">
+      </div>
+      <ul id="nav-list"></ul>
+    </aside>
+
+    <main id="main">
+      <p id="no-results" class="no-results" hidden>&gt; no matches — clear the filter or try another term</p>
+
+      <section id="summary" class="section reveal" data-section>
+        <h2><span class="prompt">//</span> summary</h2>
+        <p id="summary-text"></p>
+      </section>
+
+      <section id="competencies" class="section reveal" data-section>
+        <h2><span class="prompt">//</span> core competencies</h2>
+        <ul id="competency-list" class="competencies"></ul>
+      </section>
+
+      <section id="experience" class="section reveal" data-section>
+        <h2><span class="prompt">//</span> experience</h2>
+        <div id="experience-list" class="timeline"></div>
+      </section>
+
+      <section id="projects" class="section reveal" data-section>
+        <h2><span class="prompt">//</span> ai projects &amp; open source</h2>
+        <ul id="project-list" class="projects"></ul>
+      </section>
+
+      <section id="skills" class="section reveal" data-section>
+        <h2><span class="prompt">//</span> skills</h2>
+        <div id="skills-grid" class="skills"></div>
+      </section>
+
+      <section id="education" class="section reveal" data-section>
+        <h2><span class="prompt">//</span> education</h2>
+        <ul id="education-list" class="education"></ul>
+      </section>
+
+      <footer class="site-footer mono">
+        <p>// static site · content in <code>data/resume.json</code> · <a href="index.html">clean version</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="cyber.js"></script>
+</body>
+</html>
