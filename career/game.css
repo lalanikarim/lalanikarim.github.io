@@ -13,6 +13,8 @@
   --accent-2: #4cc9f0;
   --border: #1b2530;
   --glow-color: rgba(61, 220, 151, 0.4);
+  --tile: #0d1319;
+  --fx-dot: rgba(61, 220, 151, 0.18);
 }
 
 [data-theme="light"] {
@@ -24,6 +26,8 @@
   --accent-2: #0e7490;
   --border: #d8dee5;
   --glow-color: rgba(10, 122, 85, 0.25);
+  --tile: #e6ebf1;
+  --fx-dot: rgba(10, 122, 85, 0.14);
 }
 
 * { box-sizing: border-box; }
@@ -69,7 +73,7 @@ body.game-page {
   font-size: 11px;
   color: var(--muted);
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 9, 13, 0.55), transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 75%, transparent), transparent);
 }
 #hud .prompt { color: var(--accent); }
 .hud-right { display: flex; align-items: center; gap: 8px; }
@@ -94,7 +98,7 @@ body.game-page {
   position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
   font-size: 11px;
   color: var(--muted);
-  background: rgba(7, 9, 13, 0.6);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 4px 12px;
@@ -171,7 +175,7 @@ body.game-page {
   align-items: center; justify-content: center;
   gap: 18px;
   text-align: center;
-  background: rgba(7, 9, 13, 0.82);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(3px);
 }
 
