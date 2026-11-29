@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karim Lalani // AI Architect — Resume Platformer</title>
+  <meta name="description" content="A playable 2D platformer resume for Karim Lalani — AI Architect. Read the terminals, collect the skill chips, reach the EXIT portal.">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("career-theme") || "dark";
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body class="game-page">
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="hud" class="mono">
+      <div class="hud-left">KARIM LALANI <span class="prompt">//</span> AI ARCHITECT</div>
+      <div class="hud-right">
+        <span id="hud-skills">SKILLS 0/0</span>
+        <span class="sep">·</span>
+        <span id="hud-xp">XP 0/0</span>
+        <span class="sep">·</span>
+        <span id="hud-time">00:00</span>
+        <button id="mute-btn" type="button">[M] SOUND ON</button>
+      </div>
+    </div>
+
+    <div id="hint" class="mono"></div>
+
+    <div id="panel" hidden>
+      <div class="panel-head">
+        <span id="panel-title"></span>
+        <button id="panel-close" type="button">[E] CLOSE</button>
+      </div>
+      <p id="panel-sub" hidden></p>
+      <pre id="panel-body"></pre>
+    </div>
+
+    <div id="overlay-start" class="overlay">
+      <h1>KARIM<br>LALANI</h1>
+      <p class="tagline">// AI ARCHITECT — A RESUME PLATFORMER</p>
+      <ul class="controls mono">
+        <li><span>← → / A D</span> move</li>
+        <li><span>SPACE / W</span> jump</li>
+        <li><span>E</span> read terminal</li>
+        <li><span>R</span> respawn at checkpoint</li>
+        <li><span>M</span> sound on/off</li>
+      </ul>
+      <p class="goal" id="goal-line">Read every terminal · collect every chip · reach the EXIT portal</p>
+      <p class="press mono blink">PRESS ENTER TO START</p>
+    </div>
+
+    <div id="overlay-win" class="overlay" hidden>
+      <h1>LEVEL<br>COMPLETE</h1>
+      <p class="tagline">// YOU REACHED THE EXIT PORTAL</p>
+      <div class="stats mono">
+        <p>TIME <span id="win-time">00:00</span></p>
+        <p>SKILLS <span id="win-skills">0/0</span></p>
+        <p>XP <span id="win-xp">0/0</span></p>
+        <p>TERMINALS <span id="win-signs">0/0</span></p>
+      </div>
+      <div class="contact mono">
+        <a id="c-email" href="#" target="_blank">[ EMAIL ]</a>
+        <a id="c-linkedin" href="#" target="_blank">[ LINKEDIN ]</a>
+        <a id="c-github" href="#" target="_blank">[ GITHUB ]</a>
+      </div>
+      <button id="replay-btn" type="button">PLAY AGAIN</button>
+    </div>
+
+    <div id="touch-controls" aria-hidden="true">
+      <button data-k="left" type="button">◀</button>
+      <button data-k="jump" type="button">⤒</button>
+      <button data-k="right" type="button">▶</button>
+    </div>
+  </div>
+
+  <footer class="page-footer mono">
+    // resume platformer · content in <code>data/resume.json</code> · <a href="index.html">clean</a> · <a href="cyber.html">neon</a>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
