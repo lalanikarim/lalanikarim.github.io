@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karim Lalani — AI Architect</title>
+  <meta name="description" content="Dynamic resume of Karim Lalani — AI Architect specializing in agentic systems and generative AI platforms.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="identity">
+        <h1 id="name" data-field="name">…</h1>
+        <p class="title" id="headline" data-field="title"></p>
+        <p class="meta">
+          <span id="location" data-field="location"></span>
+          <span class="dot">·</span>
+          <span id="updated" title="Last updated"></span>
+        </p>
+      </div>
+      <div class="actions">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+        <button id="print-btn" type="button">Print / PDF</button>
+      </div>
+    </div>
+    <nav class="contact-bar" id="contact-bar" aria-label="Contact links"></nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Sections">
+      <div class="search">
+        <input id="search" type="search" placeholder="Filter resume…" autocomplete="off" aria-label="Filter resume content">
+      </div>
+      <ul id="nav-list"></ul>
+    </aside>
+
+    <main id="main">
+      <p id="no-results" class="no-results" hidden>No matches for your filter. Try a different term or clear the search.</p>
+
+      <section id="summary" class="section" data-section>
+        <h2>Summary</h2>
+        <p id="summary-text"></p>
+      </section>
+
+      <section id="competencies" class="section" data-section>
+        <h2>Core Competencies</h2>
+        <ul id="competency-list" class="competencies"></ul>
+      </section>
+
+      <section id="experience" class="section" data-section>
+        <h2>Experience</h2>
+        <div id="experience-list" class="timeline"></div>
+      </section>
+
+      <section id="projects" class="section" data-section>
+        <h2>AI Projects &amp; Open Source</h2>
+        <ul id="project-list" class="projects"></ul>
+      </section>
+
+      <section id="skills" class="section" data-section>
+        <h2>Skills</h2>
+        <div id="skills-grid" class="skills"></div>
+      </section>
+
+      <section id="education" class="section" data-section>
+        <h2>Education</h2>
+        <ul id="education-list" class="education"></ul>
+      </section>
+
+      <footer class="site-footer">
+        <p>Built as a static site · content lives in <code>data/resume.json</code></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

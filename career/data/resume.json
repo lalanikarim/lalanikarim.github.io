@@ -1,0 +1,169 @@
+{
+  "name": "Karim Lalani",
+  "title": "AI Architect | Agentic Systems & Generative AI Platforms",
+  "location": "Leander, TX",
+  "lastUpdated": "2026-11-29",
+  "contact": {
+    "phone": "+1 615-499-2448",
+    "email": "karim.lalani@gmx.com",
+    "linkedin": "https://www.linkedin.com/in/-karim-lalani/",
+    "github": "https://github.com/lalanikarim"
+  },
+  "summary": "AI architect with 20+ years of enterprise software experience, currently leading production agentic AI systems at Tricentis — a LangGraph + Python orchestrator on EKS routing active services and agents per downstream product, plus a Strands-based orchestrator on the AgentCore runtime deployed as AG-UI, MCP, and A2A. Proven record of turning ambiguous workflows into production AI systems — conversational sales agents, document-control automation, multi-agent services — from stakeholder discovery through integration, hardening, rollout, and adoption. Open-source contributor to LangChain (JS/TS and Python), regular co-host of the Austin LangChain AI & LLM Meetup, and a daily user of AI coding agents across local and cloud inference stacks (NVIDIA DGX Spark, llama.cpp, GGUF).",
+  "competencies": [
+    { "label": "Agentic AI architecture", "detail": "multi-agent orchestration, tool use, agent harnesses, A2A / MCP / AG-UI protocols" },
+    { "label": "LLM & GenAI engineering", "detail": "RAG, vector databases, prompt and workflow design, model performance tracking, evaluation and observability of AI outputs" },
+    { "label": "Platform engineering", "detail": "LLM gateways and routing, shared services, identity and access control, secrets management, audit trails" },
+    { "label": "Enterprise integration", "detail": "APIs, service-oriented backends, business systems (HR, finance, procurement, document control), browser automation, workflow orchestration" },
+    { "label": "Cloud & delivery", "detail": "Kubernetes/EKS, AWS (incl. AgentCore), Azure, Docker, CI/CD, infrastructure as code" },
+    { "label": "Forward-deployed delivery", "detail": "stakeholder discovery, requirements translation, rapid prototyping to production hardening, adoption support" }
+  ],
+  "experience": [
+    {
+      "company": "Tricentis",
+      "role": "Lead Machine Learning Researcher",
+      "location": "Austin, TX · Hybrid",
+      "period": "Jul 2025 – Present",
+      "tags": ["AI Platform", "Agentic", "Kubernetes"],
+      "highlights": [
+        "Own the chatbot agent orchestration layer — a LangGraph + Python orchestrator on EKS — routing and managing active services and agents, with dynamic loading based on the downstream product the user comes from.",
+        "Introduced A2A routing alongside existing MCP routing via the tools interface; migrated LLM gateway capabilities to SDK client wrappers.",
+        "Built the new Strands-based orchestrator on the AgentCore runtime (AG-UI and MCP, also deployable as A2A), with PoC + docs feeding SRE's CI pathways — now in production; designed to replace the original EKS orchestrator once fully onboarded.",
+        "Led the build of the Tosca On-Prem SME agent (A2A/LangGraph) — routing Tosca-specific tools and agents across user journeys, handling very large intermediate artifacts — from initial build through beta toward GA.",
+        "Bootstrapped the team's first LangGraph/A2A service generating test cases from user requirements; repackaged it for production, working through resource-constraint and scalability issues along the way.",
+        "Track model performance across new releases and issue recommendations (ongoing).",
+        "Mentor senior engineers on agentic development; work with AI Architects and AI Principles on solutions and best practices.",
+        "Adapted an Aspire-style orchestration pattern for a mixed Python/.NET/Docker repo suite, adding skill-md files with Python/TypeScript scripts — new engineers onboard in minutes instead of days."
+      ]
+    },
+    {
+      "company": "Lemon.io / Helixia.io",
+      "role": "Independent Contractor",
+      "location": "Remote · Part-time",
+      "period": "Mar 2025 – Jul 2025",
+      "tags": ["GenAI", "RAG", "AWS"],
+      "highlights": [
+        "Built and maintained Python/AWS backend services and REST APIs for Helixia.io's conversational AI no-code platform (v0 MVP), enabling Heads of Sales to build, test, deploy, and monitor AI-powered inbound sales agents for mid-size/enterprise manufacturers and logistics companies.",
+        "Extended the sales chatbot with a RAG implementation over client knowledge bases; prototyped voice-chat capabilities."
+      ]
+    },
+    {
+      "company": "Ashoka.org",
+      "role": "GenAI Contract Engineer",
+      "location": "Remote",
+      "period": "2024",
+      "tags": ["GenAI", "Workflow Automation"],
+      "highlights": [
+        "Built a multi-step GenAI workflow that assembles and organizes structured panel packets from candidate profiles and submitted documents — summarizing content, extracting relevant information, and organizing the outputs.",
+        "Reduced panel-packet assembly time from 4–6 weeks of intern time per project round to a couple of hours."
+      ]
+    },
+    {
+      "company": "Office of the Governor of Texas (Greg Abbott)",
+      "role": "Software Engineer",
+      "location": "Austin, TX · On-site",
+      "period": "Sep 2023 – Jul 2025",
+      "tags": ["Government", ".NET"],
+      "highlights": [
+        "On the Information Services team, built and maintained state government portals in audit-sensitive, high-reliability environments.",
+        "Took over and completed the Texas Music Incubator Rebate Program application portal — designed and delivered back-office workflows for the application approval process.",
+        "Migrated the Texas Enterprise Zone Program from a paper-based process to a modern web application — rebuilt back-office workflows, replacing legacy software.",
+        "Built a user access management portal for the eGrants Program.",
+        "Built an internal-facing web frontend portal for searching document references with Elasticsearch.",
+        "C#, ASP.NET MVC, .NET Core 8, Blazor, MSSQL, Elasticsearch."
+      ]
+    },
+    {
+      "company": "Intrivo Diagnostics",
+      "role": "Software Engineering Lead",
+      "location": "Remote",
+      "period": "Sep 2021 – Mar 2023",
+      "tags": ["Health Sector", "Elixir", "Leadership"],
+      "highlights": [
+        "Led the On/Go platform — the rapid antigen testing and operations stack behind On/Go rapid self-tests and the companion mobile app.",
+        "Spearheaded the legacy PHP → Elixir (Phoenix) migration for the On/Go platform, modernizing core services for efficiency and maintainability.",
+        "Mentored and led a diverse team of onshore and offshore backend engineers; collaborated with mobile and web teams to deliver features to the core platform and flagship app.",
+        "Provided strategic guidance and architecture support for a rapid-testing + operations platform in mission-critical, health-sector use.",
+        "PHP/Laravel, C#, Elixir/Phoenix, Kubernetes, AWS, MSSQL, PostgreSQL."
+      ]
+    },
+    {
+      "company": "Sertainty Corporation",
+      "role": "Senior Engineer",
+      "location": "Greater Nashville Area, TN",
+      "period": "Dec 2014 – Sep 2021",
+      "tags": ["Security", "Mobile SDK"],
+      "highlights": [
+        "Owned the SDK and mobile SDKs for Sertainty's flagship data security suite — language wrappers for multiple programming languages, Android and iOS mobile apps, architecture and engineering support.",
+        "Led the engineering and R&D teams — strategic guidance, vendor and client support, and internal training initiatives.",
+        "C++, Qt, C#/.NET Core, PHP/Laravel, Java, Swift, Docker, MSSQL."
+      ]
+    },
+    {
+      "company": "Infinidigm LLC",
+      "role": "Principal Engineer",
+      "location": "Austin, TX",
+      "period": "Oct – Dec 2014",
+      "tags": ["Consulting"],
+      "highlights": [
+        "Principal consultant helping businesses and start-ups define technology strategy; platform and architecture advisory; software engineering leadership."
+      ]
+    },
+    {
+      "company": "Charles Schwab",
+      "role": "Software Developer",
+      "location": "Austin, TX",
+      "period": "Apr – Oct 2014",
+      "tags": ["Financial Services"],
+      "highlights": [
+        "Next-generation letter generation platform; enhancements to legacy systems; customizable templates. C#/.NET, MSSQL, XML/XSLT."
+      ]
+    },
+    {
+      "company": "Wipro Gallagher Solutions",
+      "role": "Technical Lead / Implementation Specialist",
+      "location": "Franklin, TN",
+      "period": "Jan 2011 – Apr 2014",
+      "tags": ["Mortgage Banking"],
+      "highlights": [
+        "Led NetOxygen developer teams for mortgage banking clients; translated business and functional specs into technical specifications; led root-cause analysis and defect resolution. C#, ASP.NET."
+      ]
+    },
+    {
+      "company": "Caterpillar Financial Services",
+      "role": "Information Services Analyst",
+      "location": "Nashville, TN",
+      "period": "2007 – 2010",
+      "tags": ["Migration"],
+      "highlights": [
+        "Built a distributed tool migrating 8 million documents during a document-management-system upgrade. C#/.NET, MSSQL, Oracle."
+      ]
+    },
+    {
+      "company": "WWL Network Technologies",
+      "role": "Software Developer",
+      "location": "Paducah, KY",
+      "period": "2006",
+      "tags": ["Migration"],
+      "highlights": [
+        "Migration tool extracting data from 5 million legacy WordPerfect patient records into SQL Server."
+      ]
+    }
+  ],
+  "projects": [
+    { "name": "LangChain contributor", "detail": "Released ToolCallingLLM packages for the LangChain JS/TS and Python SDKs, enabling tool use with LLM inference services that don't natively support it; added SurrealDB vector-database integration (shipped in LangChain v0.0.351)." },
+    { "name": "NVIDIA/LangChain Generative AI Agents Contest — Top 100", "detail": "Built a multi-modal RAG fashion assistant using LangChain, NVIDIA inference microservices, and SurrealDB; project featured on SurrealDB Stream #26." },
+    { "name": "Local AI evaluation & agent-harness research", "detail": "Systematic benchmarks of local LLMs (Qwen GGUF quantizations, 1–4 bit) on an NVIDIA DGX Spark with llama.cpp/MTP; comparative evaluation of agentic coding harnesses (Pi, OpenCode, Agent Zero) for context stability and tool-call reliability under hardware constraints." },
+    { "name": "Austin LangChain AI & LLM Meetup", "detail": "Regular co-host; live workshop on open-source LLMs with LangChain at AI In Action 2023; presented an edge-computing lab (Gradio + Cloudflare Workers AI) at the December Showcase." }
+  ],
+  "skills": {
+    "AI / LLM": ["LangChain", "LangGraph", "Strands", "A2A", "MCP", "AG-UI", "RAG", "Vector databases (SurrealDB)", "Multi-agent orchestration", "Evaluation & observability", "Local inference (llama.cpp, GGUF)"],
+    "Platform": ["Kubernetes/EKS", "AWS (AgentCore)", "Azure", "Docker", "CI/CD", "IaC", "API gateways", "Identity & access control", "Secrets management"],
+    "Languages": ["Python", "C#/.NET", "Go", "Rust", "TypeScript/JavaScript", "PHP", "SQL", "R"],
+    "Databases": ["MSSQL", "PostgreSQL", "Oracle", "SurrealDB", "NoSQL"]
+  },
+  "education": [
+    { "school": "Texas McCombs School of Business, University of Texas at Austin", "degree": "Postgraduate Program — Artificial Intelligence and Machine Learning", "period": "Feb 2023 – Oct 2023" },
+    { "school": "Murray State University, Murray, KY", "degree": "B.S. Computer Science", "period": "2005 – 2006" }
+  ]
+}
